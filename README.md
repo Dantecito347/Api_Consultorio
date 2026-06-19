@@ -160,7 +160,7 @@ consultorio_db
 
 ### Clonar proyecto
 
-git clone [URL_DEL_REPOSITORIO]
+git clone https://github.com/Marcos-MEG-H44/consultorio-api.git
 
 ### Ejecutar Backend
 
@@ -184,5 +184,16 @@ Proyecto funcional con:
 * Gestión de Turnos
 * Persistencia en SQL Server
 * Frontend React conectado al Backend
+
+## Repositorios
+
+Backend: https://github.com/Marcos-MEG-H44/consultorio-api
+
+Frontend: https://github.com/Marcos-MEG-H44/API1-consultorio-frontend
+
+## Credenciales de prueba
+
+Usuario: marcos
+Contraseña: password
 
 Desarrollado como trabajo práctico para la materia Programación / Desarrollo de Aplicaciones.
