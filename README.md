@@ -11,16 +11,22 @@ Proyecto realizado como práctica académica utilizando Java, Spring Boot, SQL S
 * Java 21
 * Spring Boot
 * Spring Data JPA
-* Spring Security
+* Spring Security + JWT
 * SQL Server
 * Maven
 * Lombok
-* React + Vite
 * Git y GitHub
 
 ---
 
 ## Funcionalidades implementadas
+
+### Autenticación
+
+* Registro de usuarios
+* Login con usuario y contraseña
+* Generación de token JWT
+* Protección de endpoints con Spring Security
 
 ### Pacientes
 
@@ -55,8 +61,8 @@ El proyecto está organizado en capas:
 * Repositories
 * Entities
 * DTO Request / Response
-* Security
-* Configuración
+* Security (JWT)
+* Configuración (CORS)
 
 ---
 
@@ -79,6 +85,12 @@ El proyecto está organizado en capas:
 ---
 
 ## Endpoints principales
+
+### Autenticación
+
+POST /auth/register
+
+POST /auth/login
 
 ### Pacientes
 
@@ -109,6 +121,16 @@ GET /turnos
 POST /turnos
 
 GET /turnos/buscar?fecha=...
+
+---
+
+## Seguridad
+
+Los endpoints de pacientes, médicos y turnos requieren autenticación mediante token JWT.
+
+El token se obtiene haciendo POST a /auth/login y debe enviarse en el header de cada request:
+
+Authorization: Bearer {token}
 
 ---
 
@@ -156,6 +178,7 @@ http://localhost:8080
 
 Proyecto funcional con:
 
+* Autenticación con JWT implementada
 * CRUD de Pacientes
 * CRUD de Médicos
 * Gestión de Turnos
