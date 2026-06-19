@@ -2,182 +2,85 @@
 
 API REST desarrollada con Spring Boot para la gestión de pacientes, médicos y turnos.
 
-Proyecto realizado como práctica de desarrollo Backend utilizando Java + Spring Boot + SQL Server + JWT + JPA.
+Proyecto realizado como práctica académica utilizando Java, Spring Boot, SQL Server y React.
 
 ---
 
-# Tecnologías utilizadas
+## Tecnologías utilizadas
 
-- Java 21
-- Spring Boot
-- Spring Security
-- JWT Authentication
-- Spring Data JPA
-- SQL Server
-- Maven
-- Lombok
-- Thunder Client / Postman
-- Git + GitHub
-
----
-
-# Estructura del proyecto
-
-src/main/java/com/tuapp/consultorio
-
-controller/
-
-service/
-
-repository/
-
-entity/
-
-dto/
-
-mapper/
-
-security/
-
-config/
+* Java 21
+* Spring Boot
+* Spring Data JPA
+* Spring Security
+* SQL Server
+* Maven
+* Lombok
+* React + Vite
+* Git y GitHub
 
 ---
 
-# Funcionalidades implementadas
+## Funcionalidades implementadas
 
-## Pacientes
+### Pacientes
 
-- Crear pacientes
-- Listar pacientes
-- Actualizar pacientes
-- Eliminar pacientes
-- Buscar pacientes
+* Alta de pacientes
+* Listado de pacientes
+* Modificación de pacientes
+* Eliminación de pacientes
+* Búsqueda de pacientes
 
----
+### Médicos
 
-## Médicos
+* Alta de médicos
+* Listado de médicos
+* Modificación de médicos
+* Eliminación de médicos
+* Búsqueda por especialidad
 
-- CRUD completo
-- Especialidades médicas
-- Actualización y eliminación
+### Turnos
 
----
-
-## Turnos
-
-- Gestión de turnos médicos
-- Asociación entre pacientes y médicos
-- Administración de consultas
+* Alta de turnos
+* Listado de turnos
+* Asociación entre pacientes y médicos
 
 ---
 
-## Seguridad
+## Arquitectura utilizada
 
-Implementada mediante:
+El proyecto está organizado en capas:
 
-- Registro de usuarios
-- Login
-- JWT Authentication
-- Endpoints protegidos
-- Spring Security
-
-Endpoints públicos:
-
-POST /auth/register
-
-POST /auth/login
+* Controllers
+* Services
+* Repositories
+* Entities
+* DTO Request / Response
+* Security
+* Configuración
 
 ---
 
-# Arquitectura implementada
+## Relaciones implementadas
 
-El proyecto utiliza:
+### Paciente - Turno
 
-✔ Controllers
+* OneToMany
+* ManyToOne
 
-✔ Services
+### Médico - Turno
 
-✔ DTO Request / Response
+* OneToMany
+* ManyToOne
 
-✔ Mapper
+### Paciente - Obra Social
 
-✔ Repository
-
-✔ Entities JPA
-
-✔ Validaciones
-
-✔ Seguridad JWT
+* ManyToMany
 
 ---
 
-# Relaciones implementadas
+## Endpoints principales
 
-✔ OneToMany
-
-✔ ManyToOne
-
-✔ ManyToMany
-
-Relaciones entre:
-
-Paciente ↔ Turno
-
-Medico ↔ Turno
-
-Usuarios ↔ Seguridad
-
----
-
-# Entidades principales
-
-## Paciente
-
-- id
-- nombre
-- apellido
-- dni
-- telefono
-
----
-
-## Médico
-
-- id
-- nombre
-- especialidad
-- matricula
-
----
-
-## Turno
-
-- id
-- fecha
-- paciente
-- medico
-
----
-
-## Usuario
-
-- username
-- password
-- role
-
----
-
-# Endpoints principales
-
-## Auth
-
-POST /auth/register
-
-POST /auth/login
-
----
-
-## Pacientes
+### Pacientes
 
 GET /pacientes
 
@@ -187,9 +90,7 @@ PUT /pacientes/{id}
 
 DELETE /pacientes/{id}
 
----
-
-## Médicos
+### Médicos
 
 GET /medicos
 
@@ -201,23 +102,64 @@ DELETE /medicos/{id}
 
 GET /medicos/buscar?especialidad=...
 
----
-
-## Turnos
+### Turnos
 
 GET /turnos
 
 POST /turnos
 
-PUT /turnos/{id}
-
-DELETE /turnos/{id}
+GET /turnos/buscar?fecha=...
 
 ---
 
-# Base de Datos
+## Base de datos
 
-Script SQL disponible en:
+Motor utilizado:
 
-```txt
-database/script_consultorio.sql
+* Microsoft SQL Server
+
+Configuración en:
+
+src/main/resources/application.properties
+
+Base utilizada:
+
+consultorio_db
+
+---
+
+## Ejecución del proyecto
+
+### Requisitos
+
+* Java 21
+* SQL Server
+* Maven Wrapper incluido
+
+### Clonar proyecto
+
+git clone [URL_DEL_REPOSITORIO]
+
+### Ejecutar Backend
+
+Desde la carpeta API1:
+
+.\mvnw.cmd spring-boot:run
+
+El servidor iniciará en:
+
+http://localhost:8080
+
+---
+
+## Estado actual
+
+Proyecto funcional con:
+
+* CRUD de Pacientes
+* CRUD de Médicos
+* Gestión de Turnos
+* Persistencia en SQL Server
+* Frontend React conectado al Backend
+
+Desarrollado como trabajo práctico para la materia Programación / Desarrollo de Aplicaciones.

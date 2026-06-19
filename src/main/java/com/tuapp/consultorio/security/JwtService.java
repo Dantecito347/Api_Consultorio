@@ -14,7 +14,7 @@ public class JwtService {
 
     // CLAVE SECRETA
     private static final String SECRET =
-            "miclavesupersecretamiclavesupersecretamiclave";
+        "miclavesupersecretamiclavesupersecretamiclavesupersecret123456";
 
     private Key getSignKey() {
         return Keys.hmacShaKeyFor(SECRET.getBytes());
